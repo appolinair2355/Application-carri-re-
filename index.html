@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏗️ Concasseur Pro - Connexion</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background animé -->
+    <div class="aurora-bg"></div>
+
+    <!-- Particules flottantes -->
+    <div class="particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <div class="container">
+        <!-- Logo Section -->
+        <div class="logo-section">
+            <div class="logo-container">
+                <div class="logo-ring"></div>
+                <div class="logo-ring"></div>
+                <div class="logo-ring"></div>
+                <div class="logo">🏗️</div>
+            </div>
+            <h1>Concasseur Pro</h1>
+            <p>Gestion de concasseurs simplifiée et moderne</p>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active ripple" onclick="showTab('inscription')">Inscription</button>
+            <button class="tab-btn ripple" onclick="showTab('connexion')">Connexion</button>
+        </div>
+
+        <!-- Formulaire d'inscription -->
+        <div id="inscription" class="tab-content active">
+            <form id="registerForm" class="form-card">
+                <h2>✨ Créer un compte</h2>
+
+                <div class="form-group">
+                    <label>👤 Nom</label>
+                    <input type="text" id="regNom" required placeholder="Votre nom">
+                </div>
+
+                <div class="form-group">
+                    <label>👤 Prénom</label>
+                    <input type="text" id="regPrenom" required placeholder="Votre prénom">
+                </div>
+
+                <div class="form-group">
+                    <label>🎯 Type de compte</label>
+                    <select id="regType" required onchange="toggleProprietaire()">
+                        <option value="">Choisir votre rôle...</option>
+                        <option value="massier">👷‍♂️ Massier</option>
+                        <option value="proprietaire">👑 Propriétaire</option>
+                    </select>
+                </div>
+
+                <div class="form-group" id="proprietaireSelect" style="display:none;">
+                    <label>🏢 Choisir un propriétaire</label>
+                    <select id="regProprietaire">
+                        <option value="">Chargement...</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>📱 Téléphone</label>
+                    <div class="phone-input">
+                        <span class="prefix">+229</span>
+                        <input type="tel" id="regTelephone" required placeholder="XXXXXXXX" maxlength="8">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>📷 Photo de profil</label>
+                    <div class="photo-upload">
+                        <input type="file" id="regPhoto" accept="image/*" onchange="previewPhoto(this)">
+                        <div class="photo-preview" id="photoPreview">
+                            <span>📷</span>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary ripple">
+                    🚀 S'inscrire maintenant
+                </button>
+            </form>
+        </div>
+
+        <!-- Formulaire de connexion -->
+        <div id="connexion" class="tab-content">
+            <form id="loginForm" class="form-card">
+                <h2>🔐 Se connecter</h2>
+
+                <div class="form-group">
+                    <label>🎯 Type de compte</label>
+                    <select id="loginType" required>
+                        <option value="">Choisir votre rôle...</option>
+                        <option value="massier">👷‍♂️ Massier</option>
+                        <option value="proprietaire">👑 Propriétaire</option>
+                        <option value="admin">🛠️ Administrateur</option>
+                    </select>
+                </div>
+
+                <div class="form-group" id="loginPhoneGroup">
+                    <label>📱 Téléphone</label>
+                    <div class="phone-input">
+                        <span class="prefix">+229</span>
+                        <input type="tel" id="loginTelephone" required placeholder="XXXXXXXX" maxlength="8">
+                    </div>
+                </div>
+
+                <div class="form-group" id="loginAdminGroup" style="display:none;">
+                    <label>👨‍💻 Nom d'utilisateur Admin</label>
+                    <input type="text" id="loginAdmin" placeholder="admin">
+                </div>
+
+                <button type="submit" class="btn btn-success ripple">
+                    ⚡ Connexion rapide
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div id="notification" class="notification"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

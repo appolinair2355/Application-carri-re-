@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📊 Tableau de bord - Concasseur Pro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background animé -->
+    <div class="aurora-bg"></div>
+
+    <!-- Particules flottantes -->
+    <div class="particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="user-info">
+                <div class="user-avatar" id="userAvatar">👤</div>
+                <div class="user-details">
+                    <h2 id="userName">Chargement...</h2>
+                    <span class="user-role" id="userRole">...</span>
+                    <span class="user-phone" id="userPhone">...</span>
+                </div>
+            </div>
+            <button class="btn btn-logout ripple" onclick="logout()">🚪 Déconnexion</button>
+        </header>
+
+        <!-- MASSIER DASHBOARD -->
+        <div id="massierDashboard" class="dashboard-section" style="display:none;">
+            <div class="card animate-slide-up">
+                <h3>➕ Ajouter un concasseur</h3>
+                <form id="addConcasseurForm">
+                    <div class="form-group">
+                        <label>🏗️ Nom du concasseur</label>
+                        <input type="text" id="concasseurNom" required placeholder="Ex: Site A, Carrière Nord...">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>📦 5/15</label>
+                            <input type="number" id="cinq15" min="0" value="0" placeholder="Quantité">
+                        </div>
+                        <div class="form-group">
+                            <label>📦 5/10</label>
+                            <input type="number" id="cinq10" min="0" value="0" placeholder="Quantité">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-success ripple">💾 Enregistrer</button>
+                </form>
+            </div>
+
+            <div class="card animate-slide-up" style="animation-delay: 0.1s;">
+                <h3>📋 Historique des ajouts</h3>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>🏗️ Concasseur</th>
+                                <th>📦 5/15</th>
+                                <th>📦 5/10</th>
+                                <th>📅 Date</th>
+                                <th>⏰ Heure</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historiqueMassier">
+                            <tr><td colspan="5" class="empty">Aucun enregistrement pour le moment</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- PROPRIETAIRE DASHBOARD -->
+        <div id="proprietaireDashboard" class="dashboard-section" style="display:none;">
+            <!-- Validation des demandes -->
+            <div class="card animate-slide-up" id="demandesCard">
+                <h3>🔔 Demandes de massiers en attente</h3>
+                <div id="listeDemandes">
+                    <p class="empty">📭 Aucune demande en attente</p>
+                </div>
+            </div>
+
+            <div class="card animate-slide-up" style="animation-delay: 0.1s;">
+                <h3>📊 Stock Global</h3>
+                <div class="stock-grid">
+                    <div class="stock-item">
+                        <span class="stock-label">📦 5/15 Total</span>
+                        <span class="stock-value" id="stockTotal5_15">0</span>
+                    </div>
+                    <div class="stock-item">
+                        <span class="stock-label">📦 5/10 Total</span>
+                        <span class="stock-value" id="stockTotal5_10">0</span>
+                    </div>
+                    <div class="stock-item paye">
+                        <span class="stock-label">💰 5/15 Payé</span>
+                        <span class="stock-value" id="stockPaye5_15">0</span>
+                    </div>
+                    <div class="stock-item paye">
+                        <span class="stock-label">💰 5/10 Payé</span>
+                        <span class="stock-value" id="stockPaye5_10">0</span>
+                    </div>
+                    <div class="stock-item restant">
+                        <span class="stock-label">⚖️ 5/15 Restant</span>
+                        <span class="stock-value" id="stockRestant5_15">0</span>
+                    </div>
+                    <div class="stock-item restant">
+                        <span class="stock-label">⚖️ 5/10 Restant</span>
+                        <span class="stock-value" id="stockRestant5_10">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card animate-slide-up" style="animation-delay: 0.2s;">
+                <h3>👷‍♂️ Sélectionner un massier</h3>
+                <div class="form-group">
+                    <select id="selectMassier" onchange="loadMassierData()">
+                        <option value="">🔍 Choisir un massier...</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="card animate-slide-up" id="massierDataCard" style="display:none; animation-delay: 0.3s;">
+                <h3>📈 Données du massier sélectionné</h3>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>🏗️ Concasseur</th>
+                                <th>📦 5/15</th>
+                                <th>📦 5/10</th>
+                                <th>📅 Date</th>
+                                <th>⏰ Heure</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dataMassier">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card animate-slide-up" style="animation-delay: 0.4s;">
+                <h3>💰 Enregistrer un paiement</h3>
+                <form id="addPaiementForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>📦 5/15 payé</label>
+                            <input type="number" id="paye5_15" min="0" value="0" placeholder="Quantité">
+                        </div>
+                        <div class="form-group">
+                            <label>📦 5/10 payé</label>
+                            <input type="number" id="paye5_10" min="0" value="0" placeholder="Quantité">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary ripple">💸 Valider le paiement</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- ADMIN DASHBOARD -->
+        <div id="adminDashboard" class="dashboard-section" style="display:none;">
+            <div class="card animate-slide-up">
+                <h3>🛠️ Gestion des inscriptions</h3>
+                <div id="listeInscriptions">
+                    <p class="empty">📭 Aucune inscription en attente</p>
+                </div>
+            </div>
+
+            <div class="card animate-slide-up" style="animation-delay: 0.1s;">
+                <h3>📊 Statistiques globales</h3>
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <span class="stat-number" id="totalProprietaires">0</span>
+                        <span class="stat-label">👑 Propriétaires</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-number" id="totalMassiers">0</span>
+                        <span class="stat-label">👷‍♂️ Massiers</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-number" id="totalConcasseurs">0</span>
+                        <span class="stat-label">🏗️ Concasseurs</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div id="notification" class="notification"></div>
+
+    <script src="script.js"></script>
+    <script>
+        // Initialisation du dashboard
+        document.addEventListener('DOMContentLoaded', initDashboard);
+    </script>
+</body>
+</html>

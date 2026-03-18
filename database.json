@@ -1,0 +1,12 @@
+{
+  "users": [],
+  "concasseurs": [],
+  "paiements": [],
+  "admins": [
+    {
+      "username": "admin",
+      "password": "admin123",
+      "role": "admin"
+    }
+  ]
+}
